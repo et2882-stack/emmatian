@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma Tian · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: Emma's own Figma portfolio, built faithfully — calm, tidy, warm.
+IDEA: the Figma frames themselves; this page follows them, not a new concept.
+PICTURE: her profile photo and real project imagery exported from the file.
+COLOUR and TYPE: ink #26272b, blush #f8e8ee, sky #e7f1f8, white; Inter 400–700.
+LAYOUT: 1200px content, 120px gutters at desktop, stacks to one column on phones.
+*/
+:root{color-scheme:light;--ink:#26272b;--body:#4d5058;--muted:#7c808a;--line:#d9dce2;--blush:#f8e8ee;--sky:#e7f1f8;--skyline:#bed9ea;--tag:#faecf6;--off:#fafafa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:600}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(20px,8.33vw,120px)}
+.band{padding-block:clamp(48px,6vw,80px)}
+.stack{display:flex;flex-direction:column;gap:32px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.hdr .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;font-size:16px}
+.mark i{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:6px;background:var(--blush)}
+nav{display:flex;align-items:center;gap:clamp(14px,2.5vw,32px);font-size:14px}
+nav a{text-decoration:none;color:var(--body);font-weight:500;padding:10px 0}
+nav a[aria-current=page]{color:var(--ink);font-weight:700}
+nav .cta{background:var(--sky);border:1px solid var(--skyline);border-radius:6px;padding:8px 14px;color:var(--ink);font-weight:600}
+
+/* type */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:0;text-transform:uppercase;line-height:1.55}
+.erow{display:flex;align-items:center;gap:8px}.erow::before{content:"";width:20px;height:2px;background:var(--ink)}
+.h1{font-size:clamp(38px,5.4vw,64px);line-height:1.12;letter-spacing:-1px;text-wrap:balance}
+.h2{font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-1px;text-wrap:balance}
+.lead{font-size:clamp(18px,1.6vw,22px);color:var(--body)}
+.txt{font-size:18px;color:var(--body);max-width:70ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;width:max-content}
+.btn svg{width:16px;height:16px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px;font-weight:500;text-decoration:none;width:max-content;min-height:36px}
+.back svg{width:16px;height:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 448px;gap:clamp(40px,6vw,88px);align-items:center;padding-block:clamp(48px,6vw,80px)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:var(--blush);font-size:12px;font-weight:600;width:max-content}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fb27f;box-shadow:0 0 0 3px #3fb27f33}
+.hello{font-size:22px;font-weight:500;color:var(--muted)}
+.hero .h1{line-height:1.08}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.actions .mail{font-weight:600;font-size:14px}
+.photo{background:var(--blush);border-radius:16px;padding:24px}
+.photo img{width:100%;aspect-ratio:400/472;object-fit:cover;border-radius:10px}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(51,56,68,.05);display:flex;flex-direction:column;text-decoration:none;color:inherit}
+a.card{transition:transform .2s ease,box-shadow .2s ease}
+a.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(51,56,68,.10)}
+.card>img{width:100%;aspect-ratio:384/224;object-fit:cover}
+.cbody{padding:24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.meta b{text-transform:uppercase}.meta span{font-weight:600}
+.ctitle{font-size:22px;font-weight:600;line-height:1.25}
+.cdesc{font-size:14px;line-height:1.5;color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--tag);border-radius:5px;padding:5px 8px;font-size:11px;line-height:14px;color:var(--body)}
+.box{border:1px solid var(--line);border-radius:10px;padding:32px;display:flex;flex-direction:column;gap:20px;background:#fff}
+.box .k{font-size:12px;font-weight:700;color:var(--body);text-transform:uppercase}
+.box .t{font-size:22px;font-weight:600;line-height:1.4}
+.box .d{font-size:16px;color:var(--body)}
+.box ul{margin:0;padding-left:22px}
+.pink{background:var(--blush)}.blue{background:var(--sky)}
+
+/* home about */
+.about2{display:grid;grid-template-columns:420px minmax(0,1fr);gap:clamp(32px,8vw,120px);align-items:start}
+.about2 .txt{color:var(--ink)}
+
+/* skills */
+.skillhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:420px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;height:36px;padding:0 14px;display:inline-flex;align-items:center;font-size:14px;font-weight:500}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:48px;margin-top:48px}
+.list{background:#fff;border:1px solid var(--skyline);border-radius:10px;overflow:hidden}
+.row{display:flex;gap:24px;padding:24px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{width:32px;flex:none;font-size:12px;font-weight:700;color:var(--muted)}
+.row .s{flex:1;display:flex;flex-direction:column;gap:8px}
+.row .s b{font-size:18px;font-weight:600}
+.row .s p{font-size:14px;color:var(--body);line-height:1.5}
+.row .m{width:16px;height:16px;flex:none;border:1px solid #bfc3cc;border-radius:6px}
+.xp{padding:22px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.xp:last-child{border-bottom:0}
+.xp .when{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.xp b{font-size:16px;font-weight:600}
+.xp p{font-size:14px;color:var(--body)}
+.xphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.xphead b{font-size:22px;font-weight:600}.xphead span{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase}
+
+/* contact */
+.contact{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.contact .copy{max-width:700px;display:flex;flex-direction:column;gap:24px}
+.contact .h{font-size:clamp(32px,3.6vw,44px);line-height:1.15;font-weight:600;text-wrap:balance}
+.cbox{background:#fff;border:1px solid #eabfd0;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;width:300px;max-width:100%}
+.cbox p{font-size:14px;color:var(--muted)}
+.cbox .addr{font-size:18px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#fff}
+footer .wrap{min-height:90px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px}
+footer .id{display:flex;gap:16px;align-items:center}
+footer .id b{font-size:14px}footer .id span{font-size:12px;color:var(--muted)}
+footer .soc{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--body)}
+
+/* about page */
+.bio{display:grid;grid-template-columns:480px minmax(0,1fr);gap:72px}
+.bio img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.bio .col{display:flex;flex-direction:column;gap:24px}
+.bio h3{font-size:22px;line-height:1.55}
+
+/* work page */
+.filters{display:flex;flex-wrap:wrap;gap:12px}
+.filters button{font:600 14px/1.55 inherit;padding:16px;border-radius:6px;border:0;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.play .card>img{aspect-ratio:384/160}
+.play .cbody{gap:10px;padding:16px 24px}
+.play .cbody .k{font-size:12px;font-weight:700;color:var(--muted)}
+
+/* case studies */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.facts div{display:flex;flex-direction:column;gap:8px}
+.facts b{font-size:12px;text-transform:uppercase}
+.facts p{font-size:16px;color:var(--body)}
+.media{width:100%;border-radius:10px}
+.media.c{max-width:960px;margin-inline:auto}
+.board{border:1px solid #d6d9e0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:20px;text-decoration:none;background:#fff}
+.board .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.board .top b{font-size:22px;font-weight:600}.board .top span{color:var(--body)}
+.board img{border-radius:6px;width:100%}
+.board:hover .top span{text-decoration:underline}
+.phase{border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(51,56,68,.05);padding:32px;display:flex;flex-direction:column;gap:16px;color:#331f2b}
+.phase.w{background:#fff;border:1px solid var(--line)}.phase.p{background:var(--blush)}
+.phase .k{font-size:12px;font-weight:600;color:#5c4754;white-space:pre}
+.phase .t{font-size:28px;line-height:34px;font-weight:600}
+.phase .d{font-size:15px;line-height:23px;color:#5c4754;flex:1}
+.phase hr{border:0;height:1px;background:rgba(51,31,43,.14);margin:0;width:100%}
+.phase .o{font-size:13px;font-weight:500;white-space:pre-wrap}
+.phase img{border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:8px}
+.palette{width:319px;max-width:100%}
+
+.view{display:none}.view.on{display:block;animation:fadeIn .5s ease both}
+.view.out{display:block;animation:fadeOut .25s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.gone{opacity:0;transform:translateY(-8px);transition-duration:.4s}
+[data-tw].typing::after{content:"";display:inline-block;width:.08em;min-width:2px;height:.9em;background:currentColor;margin-left:.08em;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}.view.on,.view.out{animation:none}.reveal,.reveal.gone{opacity:1;transform:none;transition:none}}
+@media (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr) 360px}
+  .cap{grid-template-columns:minmax(0,1fr)}
+  .bio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .about2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .grid3,.grid2,.facts{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero,.about2,.bio{grid-template-columns:minmax(0,1fr)}
+  .photo{max-width:420px}
+}
+@media (max-width:600px){
+  nav a:not(.cta):not([aria-current=page]){display:none}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .row{gap:14px;padding:20px}
+  .box,.phase{padding:24px}
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="mark" href="#home"><i></i>Emma Tian</a>
+  <nav aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" class="cta">Contact Me</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="wrap hero">
+    <div class="stack">
+      <span class="pill"><i class="dot"></i>Available for work</span>
+      <div class="stack" style="gap:24px">
+        <p class="hello" data-tw="1">Hello, I’m Emma—</p>
+        <h1 class="h1" data-tw="2">An aspiring product designer shaping clear, thoughtful digital experiences.</h1>
+        <p class="txt" style="max-width:560px;line-height:1.65">I turn complex ideas into simple interfaces for teams building useful products, services, and brands.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#work">View selected work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="mail" href="mailto:emmatian2016@gmail.com">emmatian2016@gmail.com</a>
+      </div>
+    </div>
+    <div class="photo"><img src="img/profile.jpg" alt="Emma Tian on a balcony overlooking the bay"></div>
+  </div>
+
+  <div style="background:var(--off)"><div class="wrap band stack" style="gap:40px">
+    <div class="stack" style="gap:16px">
+      <p class="eyebrow erow">Selected work</p>
+      <h2 class="h2">A few recent projects</h2>
+    </div>
+    <div class="grid3" data-projects></div>
+  </div></div>
+
+  <div class="pink"><div class="wrap band about2">
+    <div class="stack" style="gap:16px">
+      <p class="eyebrow erow">About</p>
+      <h2 class="h2">Designing with clarity, care, and just enough character.</h2>
+    </div>
+    <p class="txt" style="line-height:1.65">I’m a product designer based in Manhattan, New York City, working across product strategy, UX, and visual systems. I like tidy flows, useful details, and collaborative teams that ask good questions.</p>
+  </div></div>
+
+  <div class="blue"><div class="wrap band">
+    <div class="skillhead">
+      <div class="stack" style="gap:16px;max-width:620px">
+        <p class="eyebrow erow">Skills &amp; experience</p>
+        <h2 class="h2">Research-led design,<br>with a creative + technical edge.</h2>
+      </div>
+      <div class="chips"><span>Figma</span><span>HTML</span><span>CSS</span><span>Blender</span><span>Photoshop</span><span>After Effects</span><span>Javascript</span><span>Github</span><span>Java</span><span>VS Code</span><span>Illustrator</span></div>
+    </div>
+    <div class="cap">
+      <div class="list">
+        <div class="row"><span class="n">01</span><div class="s"><b>User-centered product design</b><p>User research, interviews, user flows, wireframing, interaction design, prototyping, and usability testing.</p></div><i class="m blue"></i></div>
+        <div class="row"><span class="n">02</span><div class="s"><b>Design &amp; creative tools</b><p>Figma, Adobe Illustrator, Adobe Photoshop, After Effects, and Blender for visual storytelling and digital experiences.</p></div><i class="m pink"></i></div>
+        <div class="row"><span class="n">03</span><div class="s"><b>Development &amp; collaboration</b><p>HTML, CSS, JavaScript, and Java — plus cross-functional collaboration, community engagement, and event coordination.</p></div><i class="m blue"></i></div>
+      </div>
+      <div>
+        <div class="xphead"><b>Experience</b><span>Selected roles</span></div>
+        <div class="list">
+          <div class="xp"><span class="when">Oct. 2026 — Present</span><b>Event Coordinator</b><p>UX Club · New York, NY</p><p>Coordinated event logistics, vendors, and on-site operations for UX Club events.</p></div>
+          <div class="xp"><span class="when">June 2026 — Oct. 2026</span><b>UI/UX Designer</b><p>GoValley · Danville, CA</p><p>Led research, wireframing, and usability testing for the AI Mentor Hub product.</p></div>
+          <div class="xp"><span class="when">May 2026 — July 2026</span><b>Game Design Instructor</b><p>Integem · Danville, CA</p><p>Taught game design through hands-on projects and helped students troubleshoot technical issues.</p></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="pink" id="contact"><div class="wrap band contact">
+    <div class="copy">
+      <p class="eyebrow" style="display:flex;align-items:center;gap:8px"><i class="dot"></i>Open to new conversations</p>
+      <h2 class="h" data-tw-scroll>Have a thoughtful project in mind? Let’s make it easier to use.</h2>
+      <p style="color:var(--body);max-width:600px">Share a little about the challenge, timeline, and team. I’ll get back to you within a couple of working days.</p>
+    </div>
+    <div class="cbox">
+      <p>The easiest way to start:</p>
+      <span class="addr">emmatian2016@gmail.com</span>
+      <a class="btn" href="mailto:emmatian2016@gmail.com">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <div class="wrap band bio">
+    <div class="col">
+      <p class="eyebrow">My story</p>
+      <img src="img/about.jpg" alt="Emma holding a boxed snowy owl plush in a shop">
+      <h2 class="h2" style="font-size:24px">A little about me.</h2>
+      <p class="txt">I am a student born and raised in Bay Area, California. Growing up painting, doing digital art, and playing with computers has landed me as a student at NYU studying Interactive Media Arts and Computer Science.</p>
+    </div>
+    <div class="col">
+      <h3>What I’m looking for</h3>
+      <p class="txt">As a second year, my learning goals are going to be devoted to UI/UX Design, Front-End Web Design. My goal is to create engaging and immersive experiences that could connect me to the world of tech, beauty, entertainment, and game industries.</p>
+      <h3>Fun facts</h3>
+      <p class="txt">I make a pretty sweet strawberry cheesecake. In my free time, I’m usually cafe hopping around NYC, drawing and painting, and playing my current obsession, Fire Emblem Three Houses. Mention it if you want to get my attention in a crowded area!</p>
+    </div>
+  </div>
+  <div class="blue"><div class="wrap band stack">
+    <p class="eyebrow">How I work</p>
+    <h2 class="h2">Thoughtful from the first question.</h2>
+    <div class="grid3">
+      <div class="box"><span class="k">01</span><span class="t">Start with people</span><p class="d">Ask good questions and understand the people behind the problem.</p></div>
+      <div class="box"><span class="k">02</span><span class="t">Make the complex clear</span><p class="d">Find the essential idea and shape an experience around it.</p></div>
+      <div class="box"><span class="k">03</span><span class="t">Learn by making</span><p class="d">Explore, prototype, and refine with feedback at every step.</p></div>
+    </div>
+  </div></div>
+  <div data-collab></div>
+</section>
+
+<!-- WORK -->
+<section class="view" id="v-work">
+  <div class="wrap band stack">
+    <p class="eyebrow">Selected work</p>
+    <h1 class="h1" data-tw="1">My Projects.</h1>
+    <p class="txt">A collection of product, brand, and UX explorations.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button aria-pressed="true" data-f="all">All work</button>
+      <button aria-pressed="false" data-f="product">Product design</button>
+      <button aria-pressed="false" data-f="play">Play</button>
+    </div>
+  </div>
+  <div data-cat="product"><div class="wrap band stack">
+    <p class="eyebrow">Project library</p>
+    <h2 class="h2">Ideas made tangible.</h2>
+    <div class="grid3" data-projects></div>
+  </div></div>
+  <div data-cat="play" style="background:var(--off)"><div class="wrap band stack play">
+    <p class="eyebrow">Play</p>
+    <h2 class="h2">Experiments &amp; explorations.</h2>
+    <div class="grid3">
+      <div class="card"><img src="img/play-bluebaby.jpg" alt="Blue Baby, a glowing winged 3D creature on deep blue"><div class="cbody"><span class="k">3D Modeling and Animation</span><span class="ctitle">Blue Baby</span></div></div>
+      <div class="card"><img src="img/play-dance.gif" alt="Random Dance, a cartoon figure in a purple robe on lilac"><div class="cbody"><span class="k">Creative Coding in P5</span><span class="ctitle">Random Dance</span></div></div>
+      <div class="card"><img src="img/play-dog.jpg" alt="Random Dog Generator web page showing a Labrador in a pool"><div class="cbody"><span class="k">API Play</span><span class="ctitle">Dog Generator</span></div></div>
+    </div>
+  </div></div>
+  <div class="blue"><div class="wrap band stack">
+    <p class="eyebrow">Behind the work</p>
+    <h2 class="h2">Good design is more than the final screen.</h2>
+    <p class="txt">Each case study shows the problem, my role, the choices I made, and what I learned.</p>
+    <div class="grid3">
+      <div class="box"><span class="k">01</span><span class="t">The context</span><p class="d">Who was it for, and what needed to change?</p></div>
+      <div class="box"><span class="k">02</span><span class="t">The process</span><p class="d">What did I explore, test, and refine?</p></div>
+      <div class="box"><span class="k">03</span><span class="t">The outcome</span><p class="d">What improved, and what would I do next?</p></div>
+    </div>
+  </div></div>
+  <div data-collab></div>
+</section>
+
+<!-- CHIME -->
+<section class="view" id="v-chime">
+  <div class="wrap stack" style="padding-block:32px clamp(48px,6vw,80px)">
+    <a class="back" href="#work" data-back></a>
+    <p class="eyebrow">Case study</p>
+    <h1 class="h1">CHIME<br>NYU UX Club Designathon 2026</h1>
+    <p class="lead">An auditory and visual reminder that gets creatives to properly document their processes.</p>
+    <div class="facts">
+      <div><b>Role</b><p>UX Designer</p></div>
+      <div><b>Timeline</b><p>November 2026</p></div>
+      <div><b>Team</b><p>Clara Yue<br>Yutong Deng<br>Minnie Yu</p></div>
+      <div><b>Tools</b><p>Figma Design, Figma Agent, Claude Code, Photoshop, Illustrator, Procreate</p></div>
+    </div>
+  </div>
+  <div class="wrap band stack">
+    <video class="media c" src="video/chime-demo.mp4" poster="video/chime-demo-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="CHIME motion demo video"></video>
+    <p class="eyebrow">01 / Overview</p>
+    <h2 class="h2">The Problem</h2>
+    <p class="txt" style="font-weight:500">We forget to document our work, we don't document enough, or we don't know when to.</p>
+    <div class="grid2">
+      <div class="box pink"><span class="k">The problem</span><span class="t">What we wanted to solve.</span><p class="d">Documenting the process is the first thing creatives skip. Mid-flow, stopping to take a photo feels like an interruption, so the steps behind the final piece get lost.</p></div>
+      <div class="box blue"><span class="k">The goal</span><span class="t">The Solution</span><p class="d">I framed documentation as a routine instead of a chore. Set a day length and Chime works out three meal chimes. Each chime pauses the clock and opens a quick capture for a photo, video or note. Days, media and settings stay on the device, and finished days live in an archive.</p></div>
+    </div>
+    <p class="eyebrow">02 / Process</p>
+    <h2 class="h2">From questions to a direction.</h2>
+    <div class="grid2">
+      <img class="media" src="img/chime-research.jpg" alt="Research slide: 138 studies and about 12,000 diary entries show tracking progress keeps people motivated">
+      <img class="media" src="img/chime-pain.jpg" alt="Pain points slide: forgetting to document, only documenting big changes, documenting breaks the flow">
+    </div>
+    <div class="grid2">
+      <div class="box"><span class="k">Research</span><span class="t">Small moments matter</span><p class="d">Recognizing small moments of progress can help creatives stay motivated. But documenting them is easy to forget when it interrupts the work.<br><br>The opportunity was to make capturing progress feel like a natural part of the creative process.</p></div>
+      <div class="box"><span class="k">Refine</span><span class="t">What changed</span><p class="d">The insights shifted Chime from documenting how something was made to capturing what was on the creator’s mind. Beyond digital artists, the concept expanded to bakers, makers, and everyday creatives—saving the team, setting, and passing thoughts behind each moment. This reframed Chime as a focus-and-journaling companion, not just a process playback tool.</p></div>
+    </div>
+    <h2 class="h2">Branding CHIME.</h2>
+    <img class="media" src="img/chime-branding.jpg" alt="CHIME brand sheet: green and pink palette, Instrument Sans type, hand-drawn food icons, and buttons">
+  </div>
+  <div class="blue"><div class="wrap band stack">
+    <p class="eyebrow">03 / Solution</p>
+    <h2 class="h2">The experience, brought together.</h2>
+    <p class="txt">We iterated on the design over and over until we produced a high-fidelity prototype. This included multiple phases: establishing a profile, a tutorial sequence, and performing a work session.</p>
+    <div class="grid3">
+      <div class="card"><img src="img/chime-onboarding.jpg" alt="Chime onboarding screens"><div class="cbody"><div class="meta"><b>Onboarding</b><span>01</span></div><span class="ctitle">Getting started</span><p class="cdesc">A guided introduction to Chime, followed by profile setup to make the experience personal.</p></div></div>
+      <div class="card"><img src="img/chime-timer.jpg" alt="Chime focus timer screens"><div class="cbody"><div class="meta"><b>Focus timer</b><span>02</span></div><span class="ctitle">Set the day in motion</span><p class="cdesc">Set a day length and reminder interval, then start the countdown to stay focused and capture progress.</p></div></div>
+      <div class="card"><img src="img/chime-docs.jpg" alt="Chime capture and archive screens"><div class="cbody"><div class="meta"><b>Documentation + archive</b><span>03</span></div><span class="ctitle">Capture and revisit</span><p class="cdesc">Document progress with photos or videos, then revisit completed work sessions in a personal library.</p></div></div>
+    </div>
+    <p class="eyebrow">04 / Reflection</p>
+    <h2 class="h2">What changed. What I learned.</h2>
+    <p class="txt">I learned that a truly attractive product takes advantage of fun concepts that may not seem related at first, and uses them to set the style and tone of a new product. Using the nourishment we get from food as an analogy for a productive creative process allowed us as a team to keep up the excitement and power through the designathon.</p>
+    <img class="media" src="img/chime-thanks.jpg" alt="Closing slide: Anyone can be the Creative, with five Chime day-log screens">
+  </div></div>
+  <div data-next></div>
+</section>
+
+<!-- AI MENTOR HUB -->
+<section class="view" id="v-ai-mentor-hub">
+  <div class="wrap stack" style="padding-block:32px clamp(48px,6vw,80px)">
+    <a class="back" href="#work" data-back></a>
+    <p class="eyebrow">Case study</p>
+    <h1 class="h1">AI Mentor Hub<br>Using AI to help users find their dream job.</h1>
+    <p class="lead">Your personalized career expert powered by AI technology.</p>
+    <div class="facts">
+      <div><b>Role</b><p>UX Researcher/Designer</p></div>
+      <div><b>Timeline</b><p>June 2026 – October 2026</p></div>
+      <div><b>Tools</b><p>FigJam, Figma Design, Figma Make, Figma Agent</p></div>
+    </div>
+  </div>
+  <div class="wrap band stack">
+    <img class="media c" src="img/aimh-hero.jpg" alt="AI Mentor Hub landing page with a gradient Start button">
+    <p class="eyebrow">01 / Overview</p>
+    <h2 class="h2">The Problem</h2>
+    <p class="txt">Many students, graduates, and job seekers struggle to identify suitable careers.</p>
+    <div class="grid2">
+      <div class="box pink"><span class="k">The problem</span><span class="t">What I wanted to solve</span><p class="d">Job seekers are unsure of their strengths, skills, and job requirements. This can make it difficult to find opportunities that match their interests and qualifications.</p></div>
+      <div class="box blue"><span class="k">The goal</span><span class="t">The Solution</span><p class="d">Deliver an AI-powered mentor hub that takes a user’s input such as past experience, education, skills, and interests to generate possible career paths, deliver valuable information about each job, and help tailor their resume to those jobs.</p></div>
+    </div>
+    <p class="eyebrow">02 / Process</p>
+    <h2 class="h2">From questions to a direction.</h2>
+    <div class="grid3">
+      <div class="box"><span class="k">Research</span><span class="t">Identifying pain points.</span><div class="d"><p>After conducting two interviews, I narrowed down to common pain points:</p><ul><li>Lack of intuitive online services for complete beginners</li><li>Options lack concentration</li><li>Job search apps lacking customization</li></ul></div></div>
+      <div class="box"><span class="k">Explore</span><span class="t">Developing personas.</span><p class="d">Sarah: a 19 year old college student trying to establish a career pathway before graduation.<br><br>Max: a 17 year old high school student needing a set career path to know what he should study in college.</p></div>
+      <div class="box"><span class="k">Refine</span><span class="t">User flow diagram</span><p class="d">I then developed a journey of three phases that demonstrates the user flow and progression from beginning to end.</p></div>
+    </div>
+    <a class="board" href="https://www.figma.com/board/ZRWyAj8oWwO67hBTpMrKFl?node-id=0-1" target="_blank" rel="noopener">
+      <div class="top"><b>User Flow AI Mentor Hub</b><span>Open in FigJam ↗</span></div>
+      <img src="img/aimh-flow.jpg" alt="User flow diagram across the start, experience input, and explore paths pages">
+    </a>
+  </div>
+  <div class="blue"><div class="wrap band stack">
+    <p class="eyebrow">03 / Solution</p>
+    <h2 class="h2">The experience, brought together.</h2>
+    <div class="grid3">
+      <div class="card"><img src="img/aimh-wire.jpg" alt="Grey wireframes of the AI Mentor Hub screens"><div class="cbody"><div class="meta"><b>Wireframing</b><span>01</span></div><span class="ctitle">The Idea</span><p class="cdesc">Developed a wireframe to map the user flow and explore the product’s overall look and feel.</p></div></div>
+      <div class="card"><img src="img/aimh-iter1.jpg" alt="First iteration: dark AI Mentor Hub landing page"><div class="cbody"><div class="meta"><b>Product design</b><span>02</span></div><span class="ctitle">Working with AI</span><p class="cdesc">First iteration made with Figma Make; it fell short on low-vision accessibility and trust in information handling.</p></div></div>
+      <div class="card"><img src="img/aimh-iter2.jpg" alt="Second iteration: light AI Mentor Hub landing page"><div class="cbody"><div class="meta"><b>Second iteration</b><span>03</span></div><span class="ctitle">After Usability Testing</span><p class="cdesc">Following usability testing, I developed a second design focused on building trust through AI visuals and a clean, organized layout.</p></div></div>
+    </div>
+    <div class="grid3">
+      <div class="phase p"><span class="k">01   /   GET STARTED</span><span class="t">Discover your<br>starting point</span><p class="d">Begin with a quick tutorial, then tell us about your experience, education, skills, and interests.</p><hr><span class="o">Tutorial  →  Profile questions</span><img src="img/aimh-phase1.gif" alt="Landing page with the How it works section"></div>
+      <div class="phase w"><span class="k">02   /   EXPLORE</span><span class="t">Explore your<br>possibilities</span><p class="d">Browse career paths generated for you. Take as much time as you need to explore and find what feels right.</p><hr><span class="o">Personalized paths · At your pace</span><img src="img/aimh-phase2.gif" alt="Profile summary screen with skill tags"></div>
+      <div class="phase p"><span class="k">03   /   PREPARE</span><span class="t">Take the<br>next step</span><p class="d">Choose a career path and share your resume with the chatbot. Get a refined resume and job application advice.</p><hr><span class="o">Choose a path  →  Chat &amp; refine</span><img src="img/aimh-phase3.gif" alt="UX Designer career detail page"></div>
+    </div>
+    <p class="eyebrow">04 / Reflection</p>
+    <h2 class="h2">What I learned.</h2>
+    <p class="txt">I conducted my first interviews to understand the actual issues and concerns of my potential users. I learned a lot about how to design AI products and the conventions that allow them to gain the trust of users.</p>
+  </div></div>
+  <div data-next></div>
+</section>
+
+<!-- RETRO SITE -->
+<section class="view" id="v-retro-site">
+  <div class="wrap stack" style="padding-block:32px clamp(48px,6vw,80px)">
+    <a class="back" href="#work" data-back></a>
+    <p class="eyebrow">Case study</p>
+    <h1 class="h1">My Retro Site<br>Do you like fun?</h1>
+    <p class="lead">This is my portfolio site that demonstrates my own self expression and style.</p>
+    <div class="facts">
+      <div><b>Role</b><p>UX Designer/Front-End Developer</p></div>
+      <div><b>Timeline</b><p>October 2026 – December 2026</p></div>
+      <div><b>Tools</b><p>HTML, CSS, Javascript, Figma, Github, VS Code, Piskel</p></div>
+    </div>
+  </div>
+  <div class="wrap band stack">
+    <video class="media" src="video/retro-demo.mp4" poster="video/retro-demo-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Demo of the pastel pink pixel-art desktop site"></video>
+    <p class="eyebrow">01 / Overview</p>
+    <h2 class="h2">Inspiration</h2>
+    <div class="grid2">
+      <div class="box pink"><span class="k">Navigation</span><span class="t">How the user interacts</span><p class="d">My project is an interactive portfolio site inspired by a computer desktop. Instead of navigating through a traditional webpage, users can open and drag different windows around the screen to explore content.</p></div>
+      <div class="box blue"><span class="k">Expression</span><span class="t">Who I am</span><p class="d">I want the website to feel as if the user is entering my personal laptop, where each window reveals something specific about my work. The experience will focus on exploration, personal expression, and giving users control over how they view the content.</p></div>
+    </div>
+    <p class="eyebrow">02 / Process</p>
+    <h2 class="h2">From questions to a direction.</h2>
+    <div class="grid3">
+      <div class="box"><span class="k">Theme</span><span class="t">Colors</span><img class="palette" src="img/retro-colors.png" alt="Palette: Pastel Blue #C6DFF5, Pastel Pink #F4C9D8, White #FFF8F5, Muted Purple #48445B"></div>
+      <div class="box"><span class="k">Typography</span><span class="t">Font</span><p class="d">Pixelify Sans from Google</p></div>
+      <div class="box"><span class="k">Style</span><span class="t">Retro</span><p class="d">I tried going for an old-fashioned Windows desktop, reminiscent of a game.</p></div>
+    </div>
+    <p class="txt">I started by drawing all of the pixel art assets myself, including the background and desktop icons, to create a retro pastel desktop aesthetic. After finishing the artwork, I used AI to generate the basic HTML and CSS for the homepage, then studied the code to understand how the layout was built and how the assets were positioned on the page.</p>
+    <img class="media" src="img/retro-assets.jpg" alt="Hand-drawn pixel art assets: profile, notes, music player, folder, photos, disc, and two backgrounds">
+    <a class="board" href="https://www.figma.com/design/sYO9HSXfRAPL6R0u3s5mV9/Portfolio-Site-FEW?node-id=4-3" target="_blank" rel="noopener">
+      <div class="top"><b>Portfolio Site — full design file</b><span>View in Figma ↗</span></div>
+    </a>
+  </div>
+  <div class="blue"><div class="wrap band stack">
+    <p class="eyebrow">03 / Solution</p>
+    <h2 class="h2">The experience, brought together.</h2>
+    <div class="grid3">
+      <div class="card"><img src="img/retro-html.jpg" alt="HTML for the desktop icons in VS Code"><div class="cbody"><div class="meta"><b>HTML</b><span>01</span></div><span class="ctitle">Instructions</span><p class="cdesc">I used the layout of the Gallery page to reverse engineer the remaining works, music, and about me pages so they matched the homepage.</p></div></div>
+      <div class="card"><img src="img/retro-css.jpg" alt="CSS for the pixel desktop in VS Code"><div class="cbody"><div class="meta"><b>CSS</b><span>02</span></div><span class="ctitle">Common Ground</span><p class="cdesc">Knowing that I wasn't able to use JavaScript to make the windows moveable, I had different pages open up and the window stay a fixed size.</p></div></div>
+      <div class="card"><img src="img/retro-ux.jpg" alt="Gallery window open on the pixel desktop"><div class="cbody"><div class="meta"><b>UX systems</b><span>03</span></div><span class="ctitle">Field Notes OS</span><p class="cdesc">I aligned the desktop icons and window title bar, organized the gallery thumbnails, and added hover effects to make the icons feel more interactive.</p></div></div>
+    </div>
+    <p class="eyebrow">04 / Reflection</p>
+    <h2 class="h2">It’s not over yet.</h2>
+    <p class="txt">I still have yet to make the windows movable. That requires some study of JavaScript, which I will be learning, and I intend to continue this project as my final project for my Front-End Web class.</p>
+  </div></div>
+  <div data-next></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="id"><b>Emma Tian</b><span>© 2026 · Emma Tian</span></div>
+  <div class="soc"><span>LinkedIn</span><span>Instagram</span></div>
+</div></footer>
+
+<template id="t-collab"><div class="pink"><div class="wrap band stack">
+  <p class="eyebrow">Let’s collaborate</p>
+  <h2 class="h2" data-tw-scroll>Have a thoughtful project in mind?</h2>
+  <p class="txt">Share a little about the challenge, timeline, and team.</p>
+  <a class="btn" href="mailto:emmatian2016@gmail.com">emmatian2016@gmail.com</a>
+</div></div></template>
+<template id="t-next"><div class="pink"><div class="wrap band stack">
+  <p class="eyebrow">Next project</p>
+  <h2 class="h2" data-tw-scroll>Keep exploring the work.</h2>
+  <a class="btn" href="#work">Back to all work</a>
+</div></div></template>
+
+<script>
+{
+const P=[
+ {id:'chime',img:'p-chime.jpg',alt:'CHIME app screens with hand-drawn clock mascot',cat:'Product Design',n:'01',t:'CHIME',d:'UX Club Designathon 2026',tags:['figjam','figma design','claude mcp','illustrator','photoshop','procreate']},
+ {id:'ai-mentor-hub',img:'p-aimh.jpg',alt:'AI Mentor Hub landing page',cat:'UX Design',n:'02',t:'AI Mentor Hub',d:'How I used AI to help users find their dream jobs and careers',tags:['figjam','figma design','figma make','agents']},
+ {id:'retro-site',img:'p-retro.jpg',alt:'Pastel pixel-art desktop of the retro portfolio',cat:'Front-End-Web Development',n:'03',t:'My Retro Portfolio',d:'The website where you can actually learn who I am.',tags:['HTML','CSS','Javascript','Github','VS Code','Figma']}
+];
+const card=p=>`<a class="card" href="#${p.id}"><img src="img/${p.img}" alt="${p.alt}"><div class="cbody"><div class="meta"><b>${p.cat}</b><span>${p.n}</span></div><span class="ctitle">${p.t}</span><p class="cdesc">${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div></a>`;
+document.querySelectorAll('[data-projects]').forEach(g=>g.innerHTML=P.map(card).join(''));
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back';
+document.querySelectorAll('[data-back]').forEach(a=>a.innerHTML=arrow);
+const fill=(sel,tid)=>document.querySelectorAll(sel).forEach(el=>el.replaceWith(document.getElementById(tid).content.cloneNode(true)));
+fill('[data-collab]','t-collab');fill('[data-next]','t-next');
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* typewriter: keeps full text for screen readers and reserves its height so nothing jumps */
+const full=new Map();
+document.querySelectorAll('[data-tw],[data-tw-scroll]').forEach(el=>{full.set(el,el.textContent);el.setAttribute('aria-label',el.textContent)});
+let runId=0;
+async function type(el,speed,id){
+  const text=full.get(el);
+  if(calm){el.textContent=text;return}
+  el.style.minHeight=el.offsetHeight+'px';
+  el.textContent='';el.classList.add('typing');
+  for(let i=1;i<=text.length;i++){
+    if(id!==runId)return;
+    el.textContent=text.slice(0,i);
+    const c=text[i-1];
+    await sleep(c===','||c==='—'||c==='.'?speed*6:speed+Math.random()*speed*.6);
+  }
+  await sleep(700);
+  if(id===runId){el.classList.remove('typing');el.style.minHeight=''}
+}
+async function typeView(v,id){
+  const els=[...v.querySelectorAll('[data-tw]')].sort((a,b)=>a.dataset.tw-b.dataset.tw);
+  els.forEach(el=>{if(!calm){el.style.minHeight=el.offsetHeight+'px';el.textContent=''}});
+  await sleep(250);
+  for(const el of els){if(id!==runId)return;await type(el,el.tagName==='H1'?24:45,id)}
+}
+
+/* scroll reveals: cards, boxes, images and headings fade up, staggered within a row */
+const revealSel='.card,.box,.phase,.media,.board,.h2,.txt,.eyebrow,.chips,.list,.photo,.cbox,.facts,.lead';
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;el.classList.remove('gone');el.classList.add('in');io.unobserve(el);
+  if(el.hasAttribute('data-tw-scroll')&&!el.dataset.typed){el.dataset.typed=1;type(el,32,runId)}
+}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+function arm(v){
+  v.querySelectorAll(revealSel).forEach(el=>{
+    if(el.closest('.hero'))return;
+    el.classList.add('reveal');el.classList.remove('in');
+    const sib=[...el.parentElement.children].filter(c=>c.matches(revealSel));
+    el.style.transitionDelay=(el.parentElement.matches('.grid3,.grid2')?sib.indexOf(el)*90:0)+'ms';
+    if(el.hasAttribute('data-tw-scroll')){delete el.dataset.typed;if(!calm)el.textContent=full.get(el)}
+    io.observe(el);
+  });
+}
+
+const views=['home','about','work','chime','ai-mentor-hub','retro-site'];
+const navOf={home:'home',about:'about',work:'work',chime:'work','ai-mentor-hub':'work','retro-site':'work'};
+let cur=null;
+async function route(){
+  let h=(location.hash||'#home').slice(1);
+  const scrollTo=h==='contact'?'contact':null;
+  if(h==='contact')h='home';
+  if(!views.includes(h))h='home';
+  const next=document.getElementById('v-'+h);
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===navOf[h])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(next===cur){if(scrollTo)document.getElementById(scrollTo).scrollIntoView({behavior:calm?'auto':'smooth'});return}
+  const id=++runId;
+  if(cur&&!calm){
+    cur.classList.remove('on');cur.classList.add('out');
+    await sleep(240);
+    if(id!==runId)return;
+    cur.classList.remove('out');
+  }else if(cur)cur.classList.remove('on');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on','out'));
+  next.classList.add('on');cur=next;
+  if(scrollTo){requestAnimationFrame(()=>document.getElementById(scrollTo).scrollIntoView())}else window.scrollTo(0,0);
+  arm(next);typeView(next,id);
+}
+addEventListener('hashchange',route);route();
+
+const btns=document.querySelectorAll('.filters button');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('[data-cat]').forEach(s=>s.hidden=!(f==='all'||s.dataset.cat===f));
+}));
+}
+</script>
+</body>
+</html>
